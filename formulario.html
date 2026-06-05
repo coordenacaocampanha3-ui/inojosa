@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Eduardo Inojosa · Deputado Estadual PE 2026</title>
+<!--
+  ══════════════════════════════════════════════════════
+  FORMULÁRIO DE CAPTAÇÃO — Eduardo Inojosa 2026
+  ══════════════════════════════════════════════════════
+
+  COMO CONFIGURAR (escolha uma opção):
+
+  ── OPÇÃO A: Google Sheets + Apps Script (recomendado, grátis) ──
+  1. Crie uma planilha no Google Sheets com as colunas:
+     Data | Nome | WhatsApp | Instagram | Como soube | Origem
+  2. No menu: Extensões → Apps Script
+  3. Cole o código abaixo e salve:
+
+     function doPost(e) {
+       const sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+       const d = JSON.parse(e.postData.contents);
+       sheet.appendRow([
+         new Date(),
+         d.nome,
+         d.whatsapp,
+         d.instagram || '',
+         d.comoSoube || '',
+         'Formulário Link Bio'
+       ]);
+       return ContentService
+         .createTextOutput(JSON.stringify({status:'ok'}))
+         .setMimeType(ContentService.MimeType.JSON);
+     }
+
+     function doGet() {
+       return ContentService.createTextOutput('ok');
+     }
+
+  4. Clique em "Implantar" → Nova implantação → Aplicativo da Web
+     - Executar como: Eu
+     - Quem tem acesso: Qualquer pessoa
+  5. Copie a URL gerada e cole em ENDPOINT_URL abaixo.
+
+  ── OPÇÃO B: Formspree (mais fácil, grátis até 50/mês) ──
+  1. Acesse formspree.io, crie conta e um novo formulário
+  2. Cole a URL fornecida em ENDPOINT_URL abaixo
+
+  ── OPÇÃO C: Modo local (testes, sem internet) ──
+  Deixe ENDPOINT_URL vazio — os dados ficam salvos no
+  navegador e você exporta como CSV para importar no CRM.
+  ══════════════════════════════════════════════════════
+-->
+<script>
+  const ENDPOINT_URL = 'https://script.google.com/macros/s/AKfycbyehI1bSJQfBKpnHjyN3_82mSaB4ba21-I-Obumxbtoyr0mizEIKW6eGri5GqUZQNbJ/exec';
+  const WHATSAPP_REDIRECT = ''; // Ex: https://wa.me/5581999999999 (opcional)
+</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{height:100%;scroll-behavior:smooth}
+body{
+  min-height:100%;
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  background:#0D1B3E;
+  color:#fff;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  padding:24px 16px 48px;
+}
+
+/* ── HEADER ── */
+.hero{
+  text-align:center;
+  max-width:480px;
+  width:100%;
+  margin-bottom:28px;
+  padding-top:8px;
+}
+.partido-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(245,166,35,.15);
+  border:1px solid rgba(245,166,35,.4);
+  border-radius:20px;
+  padding:4px 12px;
+  font-size:11px;font-weight:700;letter-spacing:.8px;
+  color:#F5A623;text-transform:uppercase;
+  margin-bottom:16px;
+}
+.candidate-name{
+  font-size:32px;font-weight:800;
+  line-height:1.1;letter-spacing:-.5px;
+  color:#fff;
+  margin-bottom:6px;
+}
+.candidate-name span{color:#F5A623}
+.cargo-label{
+  font-size:13px;color:#a8bcd6;font-weight:500;
+  margin-bottom:20px;
+}
+.frase{
+  font-size:15px;color:#c8d8f0;
+  line-height:1.6;
+  font-style:italic;
+  padding:16px 20px;
+  border-left:3px solid #1A52CC;
+  background:rgba(26,82,204,.1);
+  border-radius:0 8px 8px 0;
+  text-align:left;
+  margin-bottom:8px;
+}
+.frase-attr{
+  font-size:11px;color:#6b82a3;
+  text-align:right;
+  margin-top:6px;
+  font-style:normal;
+}
+
+/* ── CARD ── */
+.card{
+  background:#111f45;
+  border:1px solid #243660;
+  border-radius:16px;
+  padding:28px 24px;
+  width:100%;max-width:480px;
+  box-shadow:0 8px 40px rgba(0,0,0,.5);
+}
+.card-title{
+  font-size:17px;font-weight:700;
+  color:#fff;margin-bottom:6px;
+}
+.card-sub{
+  font-size:13px;color:#a8bcd6;
+  margin-bottom:24px;line-height:1.5;
+}
+.card-sub strong{color:#F5A623}
+
+/* ── FORM ── */
+.field{margin-bottom:16px}
+label{
+  display:block;
+  font-size:11px;font-weight:700;
+  color:#6b82a3;letter-spacing:.4px;
+  text-transform:uppercase;margin-bottom:6px;
+}
+.required-mark{color:#ef4444;margin-left:2px}
+input,select{
+  width:100%;
+  background:#0d1b3e;
+  border:1px solid #243660;
+  border-radius:8px;
+  color:#fff;
+  font-size:15px;
+  font-family:inherit;
+  padding:13px 14px;
+  outline:none;
+  transition:border-color .15s,box-shadow .15s;
+  -webkit-appearance:none;
+}
+input::placeholder{color:#3a5080}
+input:focus,select:focus{
+  border-color:#1A52CC;
+  box-shadow:0 0 0 3px rgba(26,82,204,.2);
+}
+input.error{border-color:#ef4444}
+.field-hint{font-size:11px;color:#3a5080;margin-top:5px}
+.field-error{font-size:11px;color:#ef4444;margin-top:5px;display:none}
+select option{background:#0d1b3e;color:#fff}
+
+/* ── BUTTON ── */
+.btn-submit{
+  width:100%;
+  padding:15px;
+  background:#F5A623;
+  color:#000;
+  font-size:16px;font-weight:800;
+  border:none;border-radius:8px;
+  cursor:pointer;
+  transition:all .15s;
+  margin-top:8px;
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  letter-spacing:.2px;
+}
+.btn-submit:hover:not(:disabled){background:#e09520;transform:translateY(-1px);box-shadow:0 4px 20px rgba(245,166,35,.3)}
+.btn-submit:active{transform:none}
+.btn-submit:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.spinner{
+  width:18px;height:18px;
+  border:2px solid rgba(0,0,0,.3);
+  border-top-color:#000;
+  border-radius:50%;
+  animation:spin .7s linear infinite;
+  display:none;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ── PRIVACY ── */
+.privacy{
+  font-size:11px;color:#3a5080;
+  text-align:center;margin-top:16px;
+  line-height:1.5;
+}
+.privacy a{color:#6b82a3;text-decoration:none}
+
+/* ── SUCCESS SCREEN ── */
+#success-screen{
+  display:none;
+  text-align:center;
+  max-width:480px;
+  width:100%;
+}
+.success-icon{
+  font-size:56px;margin-bottom:16px;
+  animation:pop .4s cubic-bezier(.175,.885,.32,1.275);
+}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.success-title{font-size:24px;font-weight:800;color:#22c55e;margin-bottom:8px}
+.success-sub{font-size:15px;color:#a8bcd6;line-height:1.6;margin-bottom:28px}
+.btn-wa{
+  display:inline-flex;align-items:center;gap:10px;
+  background:#25d366;color:#fff;
+  font-size:15px;font-weight:700;
+  padding:14px 28px;border-radius:8px;
+  text-decoration:none;
+  transition:all .15s;margin-bottom:12px;
+}
+.btn-wa:hover{background:#20b558;transform:translateY(-1px)}
+.success-note{font-size:12px;color:#3a5080;margin-top:20px}
+
+/* ── FOOTER ── */
+.footer{
+  margin-top:32px;
+  font-size:11px;color:#243660;
+  text-align:center;line-height:1.8;
+  max-width:480px;
+}
+
+/* ── LOCAL MODE BANNER ── */
+#local-banner{
+  background:rgba(245,166,35,.1);
+  border:1px solid rgba(245,166,35,.3);
+  border-radius:8px;
+  padding:10px 14px;
+  font-size:12px;color:#F5A623;
+  margin-bottom:16px;
+  display:none;
+}
+#local-export{
+  display:none;
+  width:100%;padding:12px;
+  background:rgba(26,82,204,.2);
+  border:1px solid #1A52CC;
+  border-radius:8px;
+  color:#6fa3ff;
+  font-size:13px;font-weight:600;
+  cursor:pointer;margin-top:12px;
+}
+#local-export:hover{background:rgba(26,82,204,.35)}
+
+@media(max-width:400px){
+  .candidate-name{font-size:26px}
+  .card{padding:22px 18px}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="partido-badge">⚡ Partido Novo · PE 2026</div>
+  <div class="candidate-name">Eduardo<br><span>Inojosa</span></div>
+  <div class="cargo-label">Candidato a Deputado Estadual por Pernambuco</div>
+  <div class="frase">
+    "O Brasil não está dando errado por falta de dinheiro. Está dando errado por falta de competência."
+    <div class="frase-attr">— Eduardo Inojosa</div>
+  </div>
+</div>
+
+<!-- FORM CARD -->
+<div class="card" id="form-card">
+  <div class="card-title">Faça parte do movimento 🤝</div>
+  <div class="card-sub">
+    Cadastre-se para receber novidades e participar da nossa rede de apoiadores.<br>
+    <strong>Pernambuco precisa de mais competência — e você pode ajudar a mudar isso.</strong>
+  </div>
+
+  <div id="local-banner">
+    ⚠ Modo de teste — os dados estão sendo salvos localmente neste dispositivo.
+  </div>
+
+  <form id="captacao-form" novalidate>
+
+    <div class="field">
+      <label>Nome completo <span class="required-mark">*</span></label>
+      <input type="text" id="nome" name="nome" placeholder="Seu nome completo" autocomplete="name" inputmode="text">
+      <div class="field-error" id="err-nome">Por favor, informe seu nome.</div>
+    </div>
+
+    <div class="field">
+      <label>WhatsApp <span class="required-mark">*</span></label>
+      <input type="tel" id="whatsapp" name="whatsapp" placeholder="(81) 99999-9999" autocomplete="tel" inputmode="tel">
+      <div class="field-hint">Com DDD. Só para contato da equipe do Eduardo.</div>
+      <div class="field-error" id="err-whatsapp">Por favor, informe um WhatsApp válido.</div>
+    </div>
+
+    <div class="field">
+      <label>Instagram</label>
+      <input type="text" id="instagram" name="instagram" placeholder="@seu.usuario" autocomplete="off" inputmode="text">
+      <div class="field-hint">Opcional — ajuda a nos conectarmos.</div>
+    </div>
+
+    <div class="field">
+      <label>Como ficou sabendo?</label>
+      <select id="comoSoube" name="comoSoube">
+        <option value="">Selecione...</option>
+        <option value="Instagram">Instagram do Eduardo</option>
+        <option value="Indicação de amigo">Indicação de amigo</option>
+        <option value="Evento">Evento presencial</option>
+        <option value="WhatsApp">Grupo de WhatsApp</option>
+        <option value="Outro">Outro</option>
+      </select>
+    </div>
+
+    <button type="submit" class="btn-submit" id="btn-submit">
+      <span id="btn-text">Quero apoiar Eduardo Inojosa</span>
+      <div class="spinner" id="spinner"></div>
+    </button>
+
+    <div class="privacy">
+      🔒 Seus dados não serão compartilhados com terceiros.<br>
+      Usado exclusivamente pela equipe de campanha.
+    </div>
+  </form>
+
+  <button id="local-export" onclick="exportLocalCSV()">⬇ Exportar contatos coletados (CSV)</button>
+</div>
+
+<!-- SUCCESS SCREEN -->
+<div id="success-screen">
+  <div class="success-icon">🎉</div>
+  <div class="success-title">Cadastro realizado!</div>
+  <div class="success-sub">
+    Obrigado pelo apoio!<br>
+    A equipe do Eduardo vai entrar em contato em breve pelo WhatsApp.
+  </div>
+  <div id="wa-btn-wrap"></div>
+  <div class="success-note">
+    Já está no Instagram? Siga o Eduardo e curta os posts —<br>
+    isso ajuda muito a ampliar o alcance da campanha! 💙
+  </div>
+  <div id="success-export-wrap" style="display:none;margin-top:24px;width:100%;max-width:340px">
+    <div style="font-size:12px;color:#3a5080;margin-bottom:8px">Modo local ativo — exporte para importar no CRM:</div>
+    <button onclick="exportLocalCSV()" style="width:100%;padding:12px;background:rgba(26,82,204,.2);border:1px solid #1A52CC;border-radius:8px;color:#6fa3ff;font-size:13px;font-weight:600;cursor:pointer">
+      ⬇ Exportar contatos coletados (CSV)
+    </button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  Eduardo Inojosa · Deputado Estadual · Pernambuco 2026<br>
+  Partido Novo · CNPJ de campanha a divulgar
+</div>
+
+<script>
+'use strict';
+
+// ── Utilitários ──────────────────────────────────────
+function normalizePhone(raw){
+  if(!raw) return '';
+  let d=String(raw).replace(/\D/g,'');
+  if(!d) return '';
+  if(d.length===8) d='81'+d;
+  if(d.length===9) d='81'+d;
+  if(d.length===10||d.length===11) d='55'+d;
+  if(!d.startsWith('55')) d='55'+d;
+  return d;
+}
+
+function normalizeIG(raw){
+  if(!raw) return '';
+  return String(raw).trim().replace(/^@/,'').toLowerCase();
+}
+
+function fmtPhone(raw){
+  if(!raw) return '';
+  const d=String(raw).replace(/\D/g,'');
+  if(d.length===13) return `(${d.slice(2,4)}) ${d.slice(4,9)}-${d.slice(9)}`;
+  if(d.length===12) return `(${d.slice(2,4)}) ${d.slice(4,8)}-${d.slice(8)}`;
+  return raw;
+}
+
+// Máscara de telefone
+document.getElementById('whatsapp').addEventListener('input', function(){
+  let v=this.value.replace(/\D/g,'');
+  if(v.length>11) v=v.slice(0,11);
+  if(v.length>6) v=`(${v.slice(0,2)}) ${v.slice(2,7)}-${v.slice(7)}`;
+  else if(v.length>2) v=`(${v.slice(0,2)}) ${v.slice(2)}`;
+  else if(v.length) v=`(${v}`;
+  this.value=v;
+});
+
+// ── Validação ────────────────────────────────────────
+function validate(){
+  let ok=true;
+  const nome=document.getElementById('nome').value.trim();
+  const wa=document.getElementById('whatsapp').value.trim();
+  const waDigits=wa.replace(/\D/g,'');
+
+  document.querySelectorAll('.field-error').forEach(el=>el.style.display='none');
+  document.querySelectorAll('input').forEach(el=>el.classList.remove('error'));
+
+  if(!nome){
+    document.getElementById('err-nome').style.display='block';
+    document.getElementById('nome').classList.add('error');
+    ok=false;
+  }
+  if(waDigits.length<10){
+    document.getElementById('err-whatsapp').style.display='block';
+    document.getElementById('whatsapp').classList.add('error');
+    ok=false;
+  }
+  return ok;
+}
+
+// ── Modo local (sem endpoint configurado) ────────────
+const LOCAL_KEY='grn_form_submissions';
+
+function saveLocal(data){
+  const list=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]');
+  list.push({...data, ts:new Date().toISOString()});
+  localStorage.setItem(LOCAL_KEY,JSON.stringify(list));
+}
+
+function exportLocalCSV(){
+  const list=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]');
+  if(!list.length){alert('Nenhum cadastro ainda.');return;}
+  const headers=['Data','Nome','WhatsApp','WhatsApp_Formatado','Instagram','Como_Soube','Origem'];
+  const rows=list.map(d=>[
+    d.ts,d.nome,d.whatsapp,fmtPhone(d.whatsapp),
+    d.instagram?'@'+d.instagram:'',
+    d.comoSoube||'',
+    'Formulário Link Bio'
+  ]);
+  const csv=[headers,...rows].map(r=>r.map(v=>{
+    const s=String(v||'');
+    return s.includes(',')||s.includes('"')?'"'+s.replace(/"/g,'""')+'"':s;
+  }).join(',')).join('\n');
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8;'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=`captacao_${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+// ── Exibir tela de sucesso ────────────────────────────
+function showSuccess(localMode=false){
+  document.getElementById('form-card').style.display='none';
+  const s=document.getElementById('success-screen');
+  s.style.display='block';
+  if(WHATSAPP_REDIRECT){
+    document.getElementById('wa-btn-wrap').innerHTML=
+      `<a class="btn-wa" href="${WHATSAPP_REDIRECT}" target="_blank">
+        💬 Falar com a equipe agora
+      </a>`;
+  }
+  if(localMode){
+    document.getElementById('success-export-wrap').style.display='flex';
+    document.getElementById('success-export-wrap').style.flexDirection='column';
+    document.getElementById('success-export-wrap').style.alignItems='center';
+  }
+}
+
+// ── Submit ────────────────────────────────────────────
+document.getElementById('captacao-form').addEventListener('submit', async function(e){
+  e.preventDefault();
+  if(!validate()) return;
+
+  const btn=document.getElementById('btn-submit');
+  const txt=document.getElementById('btn-text');
+  const spin=document.getElementById('spinner');
+  btn.disabled=true;
+  txt.textContent='Enviando...';
+  spin.style.display='block';
+
+  const payload={
+    nome: document.getElementById('nome').value.trim(),
+    whatsapp: normalizePhone(document.getElementById('whatsapp').value),
+    instagram: normalizeIG(document.getElementById('instagram').value),
+    comoSoube: document.getElementById('comoSoube').value,
+    origem: 'Formulário Link Bio',
+  };
+
+  // Sem endpoint → modo local
+  if(!ENDPOINT_URL){
+    saveLocal(payload);
+    btn.disabled=false;
+    txt.textContent='Quero apoiar Eduardo Inojosa';
+    spin.style.display='none';
+    showSuccess(true);
+    return;
+  }
+
+  try{
+    const qs = new URLSearchParams(payload).toString();
+    await fetch(ENDPOINT_URL + '?' + qs, { mode:'no-cors' });
+    showSuccess(false);
+  }catch(err){
+    btn.disabled=false;
+    txt.textContent='Quero apoiar Eduardo Inojosa';
+    spin.style.display='none';
+    // Falhou → salva local como fallback
+    saveLocal(payload);
+    showSuccess(true);
+  }
+});
+
+// ── Init ─────────────────────────────────────────────
+if(!ENDPOINT_URL){
+  document.getElementById('local-banner').style.display='block';
+  const count=JSON.parse(localStorage.getItem(LOCAL_KEY)||'[]').length;
+  if(count>0) document.getElementById('local-export').style.display='block';
+}
+</script>
+</body>
+</html>
